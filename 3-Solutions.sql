@@ -3,6 +3,31 @@
 USE DarshilDB;
 
 -- PATTERN-1 [Deduplication]
+WITH RankedCustomers AS (
+	SELECT 
+		CustomerId,
+		Email,
+		[Name],
+		Phone,
+		UpdatedAt,
+		ROW_NUMBER() OVER(PARTITION BY Email ORDER BY UpdatedAt DESC, CustomerId ASC) AS RowNum 
+	FROM [dbo].[P1_Customers] 
+)
+SELECT 
+	CustomerId,
+	Email,
+	[Name],
+	Phone,
+	UpdatedAt,
+	(
+		CASE 
+			WHEN Email IS NULL OR RowNum = 1 THEN 0
+			ELSE 1
+		END 
+	) AS IsDuplicate 
+FROM RankedCustomers 
+ORDER BY CustomerId ASC 
+;
 
 -- PATTERN-2 [Running Totals]
 SELECT 

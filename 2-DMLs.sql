@@ -3,6 +3,16 @@
 USE DarshilDB;
 
 -- PATTERN-1 [Deduplication]
+INSERT INTO P1_Customers (CustomerId,Email,[Name],Phone,UpdatedAt) 
+VALUES 
+	(3,'bob@example.com','Bob Brown','555-2002','2024-01-05'),
+	(5,'bob@example.com','Bob B','555-2002','2024-01-25'),
+	(6,'david@example.com','David D','555-4004','2024-01-12'),
+	(8,'eve@example.com','Eve E','555-5005','2024-01-08'),
+	(11,'bob@example.com','Bob Beta','555-2002','2024-01-28'),
+	(16,'david@example.com','David Davis','555-4004','2024-01-22'),
+	(21,'','Unknown','555-0012','2024-01-17') 
+;
 
 -- PATTERN-2 [Running Totals]
 INSERT INTO P2_Scores ([Day],Gender,PlayerName,ScorePoints)

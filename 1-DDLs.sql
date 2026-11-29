@@ -7,6 +7,14 @@ GO
 USE DarshilDB;
 
 -- PATTERN-1 [Deduplication]
+CREATE TABLE P1_Customers (
+	CustomerId INT,
+	Email VARCHAR(100),
+	[Name] VARCHAR(50),
+	Phone VARCHAR(50),
+	UpdatedAt DATE 
+)
+;
 
 -- PATTERN-2 [Running Totals]
 CREATE TABLE P2_Scores (
