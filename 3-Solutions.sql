@@ -246,3 +246,24 @@ ORDER BY EmployeeId ASC
 ;
 
 -- PATTERN-12 [Moving Averages]
+WITH DailyTotals AS (
+	SELECT 
+		VisitDate,
+		SUM(Amount) AS DailyTotal 
+	FROM [dbo].[P12_CustomerVisits] 
+	GROUP BY VisitDate 
+) 
+SELECT 
+	VisitDate,
+	DailyTotal,
+	CAST(AvgAmount AS DECIMAL(38,2)) AS AvgAmount 
+FROM (
+	SELECT 
+		*,
+		AVG(CAST(DailyTotal AS DECIMAL(38,2))) OVER(ORDER BY VisitDate ASC ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS AvgAmount,
+		ROW_NUMBER() OVER(ORDER BY VisitDate ASC) AS RowNum 
+	FROM DailyTotals 
+) T 
+WHERE RowNum >= 7 
+ORDER BY VisitDate ASC 
+;

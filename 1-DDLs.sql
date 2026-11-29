@@ -93,3 +93,8 @@ CREATE TABLE P11_Employees (
 ;
 
 -- PATTERN-12 [Moving Averages]
+CREATE TABLE P12_CustomerVisits (
+	Amount INT,
+	VisitDate DATE,
+	CustomerId INT 
+);

@@ -132,3 +132,13 @@ VALUES
 ;
 
 -- PATTERN-12 [Moving Averages]
+INSERT INTO P12_CustomerVisits (Amount,VisitDate,CustomerId) 
+VALUES 
+	(50,'2024-01-01',1),
+	(60,'2024-01-02',1),
+	(70,'2024-01-03',1),
+	(90,'2024-01-04',2),
+	(85,'2024-01-05',3),
+	(100,'2024-01-06',1),
+	(95,'2024-01-07',2) 
+;
