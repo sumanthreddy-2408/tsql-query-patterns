@@ -85,5 +85,11 @@ CREATE TABLE P10_Employees (
 ;
 
 -- PATTERN-11 [Hierarchy Traversal]
+CREATE TABLE P11_Employees (
+	EmployeeId INT,
+	ManagerId INT,
+	[Name] VARCHAR(50)
+)
+;
 
 -- PATTERN-12 [Moving Averages]

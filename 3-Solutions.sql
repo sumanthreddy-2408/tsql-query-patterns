@@ -219,5 +219,30 @@ ORDER BY E.EmployeeId ASC
 ;
 
 -- PATTERN-11 [Hierarchy Traversal]
+WITH HierarchyLevels AS (
+	--ANCHOR
+	SELECT 
+		EmployeeId, 
+		0 AS EmpLevel 
+	FROM [dbo].[P11_Employees] 
+	WHERE ManagerId IS NULL 
+
+	UNION ALL 
+
+	--RECURSIVE
+	SELECT 
+		Emp.EmployeeId,
+		HL.EmpLevel + 1 AS EmpLevel
+	FROM HierarchyLevels HL 
+	INNER JOIN [dbo].[P11_Employees] Emp 
+		ON HL.EmployeeId = Emp.ManagerId 
+	WHERE HL.EmpLevel < 100
+)
+SELECT 
+	EmployeeId 
+FROM HierarchyLevels 
+WHERE EmpLevel > 0
+ORDER BY EmployeeId ASC 
+;
 
 -- PATTERN-12 [Moving Averages]

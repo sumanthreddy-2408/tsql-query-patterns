@@ -122,5 +122,13 @@ VALUES
 ;
 
 -- PATTERN-11 [Hierarchy Traversal]
+INSERT INTO P11_Employees (EmployeeId,ManagerId,[Name]) 
+VALUES 
+	(101,NULL,'CEO'),
+	(102,101,'Alice'),
+	(103,101,'Bob'),
+	(104,102,'Charlie'),
+	(105,102,'Diana') 
+;
 
 -- PATTERN-12 [Moving Averages]
