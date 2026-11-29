@@ -5,6 +5,13 @@ USE DarshilDB;
 -- PATTERN-1 [Deduplication]
 
 -- PATTERN-2 [Running Totals]
+SELECT 
+	Gender,
+	[Day],
+	SUM(ScorePoints) OVER(PARTITION BY Gender ORDER BY [Day] ASC, PlayerName ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS Total 
+FROM [dbo].[P2_Scores]
+ORDER BY Gender ASC, [Day] ASC, PlayerName ASC 
+;
 
 -- PATTERN-3 [MoM and YoY Growth]
 WITH YearlyHosts AS (

@@ -5,6 +5,17 @@ USE DarshilDB;
 -- PATTERN-1 [Deduplication]
 
 -- PATTERN-2 [Running Totals]
+INSERT INTO P2_Scores ([Day],Gender,PlayerName,ScorePoints)
+VALUES 
+	(1,'F','Alice',10),
+	(1,'M','Bob',15),
+	(1,'M','Charlie',12),
+	(2,'F','Diana',20),
+	(3,'F','Eve',15),
+	(2,'M','Frank',18),
+	(4,'F','Grace',25),
+	(3,'M','Henry',22) 
+;
 
 -- PATTERN-3 [MoM and YoY Growth] 
 INSERT INTO P3_Hosts (Country,HostId,HostName,SignupDate) 

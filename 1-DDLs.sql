@@ -9,6 +9,13 @@ USE DarshilDB;
 -- PATTERN-1 [Deduplication]
 
 -- PATTERN-2 [Running Totals]
+CREATE TABLE P2_Scores (
+	[Day] INT,
+	Gender VARCHAR(50),
+	PlayerName VARCHAR(50),
+	ScorePoints INT 
+)
+;
 
 -- PATTERN-3 [MoM and YoY Growth]
 CREATE TABLE P3_Hosts (
